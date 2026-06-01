@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050a0d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'IM Fell English', serif;
+  overflow: hidden;
+}
+
+#title {
+  color: #a8d8b0;
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px #4ecf7044, 0 0 40px #4ecf7022;
+  opacity: 0.85;
+}
+
+#game-wrapper {
+  position: relative;
+  border: 1px solid #1a3a22;
+  box-shadow: 0 0 60px #0d2a1588, 0 0 120px #0d2a1544;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* loading overlay */
+#loading {
+  position: absolute;
+  inset: 0;
+  background: #050a0d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 10;
+}
+
+.loading-text {
+  color: #4ecf70;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.loading-bar-wrap {
+  width: 200px;
+  height: 4px;
+  background: #0d1a10;
+  border: 1px solid #1a3a22;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2d8a4e, #7ee89a);
+  transition: width 0.1s ease;
+  box-shadow: 0 0 6px #4ecf70aa;
+}
+
+/* hud bar below the canvas */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  background: #060e09;
+  border-top: 1px solid #1a3a22;
+  color: #6ab87a;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+#progress-bar-wrap {
+  flex: 1;
+  margin: 0 16px;
+  height: 6px;
+  background: #0d1a10;
+  border: 1px solid #1a3a22;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+#progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #2d8a4e, #7ee89a);
+  width: 0%;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 8px #4ecf70aa;
+}
+
+/* win screen overlay */
+#win-screen {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 10, 13, 0.88);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  backdrop-filter: blur(3px);
+}
+
+#win-screen.show {
+  display: flex;
+}
+
+#win-screen h2 {
+  color: #b0f0c0;
+  font-family: 'Cinzel', serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 30px #4ecf70;
+}
+
+#win-screen p {
+  color: #6ab87a;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+#win-screen button {
+  margin-top: 8px;
+  padding: 8px 24px;
+  background: transparent;
+  border: 1px solid #4ecf70;
+  color: #4ecf70;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+#win-screen button:hover {
+  background: rgba(78, 207, 112, 0.1);
+  box-shadow: 0 0 20px rgba(78, 207, 112, 0.4);
+}
+
+#win-screen .btn-secondary {
+  border-color: #2d5a38;
+  color: #2d5a38;
+  font-size: 11px;
+  margin-top: 0;
+}
+
+#win-screen .btn-secondary:hover {
+  background: rgba(45, 90, 56, 0.15);
+  box-shadow: 0 0 12px rgba(45, 90, 56, 0.3);
+}
+
+#hint {
+  margin-top: 8px;
+  color: #2d5a38;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 1px;
+}

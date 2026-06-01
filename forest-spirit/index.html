@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest Spirit</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="title">Forest Spirit</div>
+
+  <div id="game-wrapper">
+
+    <canvas id="canvas"></canvas>
+
+    <!-- loading screen shown while images preload -->
+    <div id="loading">
+      <p class="loading-text">Loading grove...</p>
+      <div class="loading-bar-wrap">
+        <div id="loading-bar"></div>
+      </div>
+    </div>
+
+    <div id="hud">
+      <span id="level-count">Grove 1</span>
+      <span id="restored-count">Restored: 0</span>
+      <div id="progress-bar-wrap">
+        <div id="progress-bar"></div>
+      </div>
+      <span id="total-count">Total: 0</span>
+    </div>
+
+    <div id="win-screen">
+      <h2 id="win-title">The Forest Lives</h2>
+      <p  id="win-sub">All plants restored!</p>
+      <button onclick="nextLevel()">Next Grove &rarr;</button>
+      <button class="btn-secondary" onclick="restartGame()">Restart</button>
+    </div>
+
+  </div>
+
+  <div id="hint">Arrow keys or WASD &middot; Float near plants to restore them</div>
+
+  <!--
+    Script load order matters - each file uses globals from the ones before it:
+      constants.js  — grid size, tile size
+      rng.js        — seeded random numbers (so level 1 is always the same map)
+      audio.js      — sound effects
+      map.js        — builds the forest layout
+      assets.js     — preloads all PNG images before game starts
+      draw.js       — draws everything using ctx.drawImage()
+      game.js       — game loop, movement, restore logic, win condition
+  -->
+  <script src="js/constants.js"></script>
+  <script src="js/rng.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/draw.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>
